@@ -1,3 +1,4 @@
+import { onRequestGet as listMusic, onRequestPatch as approveMusic } from "../functions/api/admin/music-approvals.js";
 import { checkCapability, incidents, permissions, protectedRoutes } from "../functions/api/admin/operations.js";
 import { onRequestGet as health } from "../functions/api/health.js";
 import { onRequestGet as publicOfficialApps } from "../functions/api/public/official-apps.js";
@@ -14,6 +15,8 @@ import { onRequestGet as listSubAccounts, onRequestPost as updateSubAccounts } f
 import { onRequestGet as getMaintenance, onRequestPost as setMaintenance } from "../functions/api/admin/maintenance.js";
 
 const routes = new Map([
+  ["GET /api/admin/music-approvals", listMusic],
+  ["PATCH /api/admin/music-approvals", approveMusic],
   ["GET /api/admin/permissions", permissions],
   ["PATCH /api/admin/permissions", permissions],
   ["GET /api/admin/incidents", incidents],
