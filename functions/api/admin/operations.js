@@ -1,4 +1,6 @@
 const CAPABILITIES = {
+  review_music: { label: "Review music submissions", minimum: 3 },
+  approve_music: { label: "Approve music submissions", minimum: 3 },
   service_subaccounts: { label: "Manage service sub-accounts", minimum: 2 },
   review_verifications: { label: "View verification requests", minimum: 3 },
   decide_verifications: { label: "Approve or reject verification requests", minimum: 3 },
@@ -10,6 +12,8 @@ const CAPABILITIES = {
 };
 
 export const protectedRoutes = new Map([
+  ["GET /api/admin/music-approvals", "review_music"],
+  ["PATCH /api/admin/music-approvals", "approve_music"],
   ["GET /api/admin/subaccounts", "service_subaccounts"],
   ["POST /api/admin/subaccounts", "service_subaccounts"],
   ["GET /api/admin/verification-requests", "review_verifications"],
