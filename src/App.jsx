@@ -1,3 +1,4 @@
+import MusicApprovals from "./MusicApprovals.jsx";
 import { PermissionEditor, IncidentManager } from "./Operations.jsx";
 import React, { useEffect, useState } from "react";
 import { ShieldCheck, Users, LogOut, RefreshCw, LockKeyhole, AlertCircle, UserCog, KeyRound, Copy, Trash2, Save, ExternalLink, X, Mail, Paperclip, Send, Download, BadgeCheck, FileCheck2, Settings, AppWindow, UserRound, ChevronDown, Power } from "lucide-react";
@@ -805,6 +806,7 @@ export default function App() {
           { id: "users", label: "Users", icon: <Users size={16} /> },
           ...(CAN_MANAGE_SUBACCOUNTS(displayRole) ? [{ id: "support", label: "Support", icon: <Mail size={16} /> }] : []),
           ...(CAN_MANAGE_SUBACCOUNTS(displayRole) ? [{ id: "verification", label: "Verification", icon: <BadgeCheck size={16} /> }] : []),
+          ...(CAN_MANAGE_CLIENTS(displayRole) ? [{ id: "approval", label: "Approval", icon: <FileCheck2 size={16} /> }] : []),
           ...(CAN_MANAGE_CLIENTS(displayRole) ? [{ id: "apps", label: "Apps", icon: <KeyRound size={16} /> }] : []),
           ...(user?.role === "owner" ? [{ id: "maintenance", label: "Maintenance", icon: <Power size={16} /> }] : []),
           ...(user.id === 1 && user.role === "owner" ? [{ id: "permissions", label: "Permissions", icon: <LockKeyhole size={16} /> }] : []),
@@ -826,12 +828,14 @@ export default function App() {
 
       {activeSection === "permissions" && user.id === 1 && user.role === "owner" && <PermissionEditor request={(path, options) => api(path, token, options)} />}
       {activeSection === "incidents" && CAN_MANAGE_CLIENTS(displayRole) && <IncidentManager request={(path, options) => api(path, token, options)} />}
+      {activeSection === "approval" && CAN_MANAGE_CLIENTS(displayRole) && <MusicApprovals token={token} />}
       {activeSection === "settings" && <section className="tcadmin-panel"><div className="tcadmin-panel-title"><div><Settings size={19} /><div><h2>Settings</h2><p>Manage your TCAdmin workspace preferences.</p></div></div></div><p className="tcadmin-muted">TC Admin display preferences are managed in TC Accounts.</p></section>}
 
       {activeSection === "home" && <section className="tcadmin-section-grid">
         <button className="tcadmin-section-card" onClick={() => setActiveSection("users")}><Users size={21} /><strong>Users</strong><span>Manage TC accounts, roles, and permissions.</span><b>Open Users →</b></button>
         {CAN_MANAGE_SUBACCOUNTS(displayRole) && <button className="tcadmin-section-card" onClick={() => setActiveSection("verification")}><BadgeCheck size={21} /><strong>Verification requests</strong><span>Review account, business, and group verification applications.</span><b>Review requests →</b></button>}
         <button className="tcadmin-section-card" onClick={() => setActiveSection("support")}><Mail size={21} /><strong>Support</strong><span>Open the employee support mailbox workspace.</span><b>Open Support →</b></button>
+        {CAN_MANAGE_CLIENTS(displayRole) && <button className="tcadmin-section-card" onClick={() => setActiveSection("approval")}><FileCheck2 size={21} /><strong>Approval</strong><span>Review and approve TC Music submissions.</span><b>Open Approval →</b></button>}
         {CAN_MANAGE_CLIENTS(displayRole) && <button className="tcadmin-section-card" onClick={() => setActiveSection("apps")}><KeyRound size={21} /><strong>Apps</strong><span>Manage OAuth registrations and application settings.</span><b>Open Apps →</b></button>}
       </section>}
 
