@@ -1,5 +1,5 @@
 name = "tcadmin"
-main = "src/worker.js"
+main = "src/tcser-entry.js"
 compatibility_date = "2026-10-29"
 
 [assets]
@@ -13,7 +13,3 @@ pattern = "admin.theegget.com"
 zone_name = "theegget.com"
 custom_domain = true
 
-[[d1_databases]]
-binding = "TC"
-database_name = "tc"
-database_id = "fd0e9d90-b443-4002-8378-f0d817fb415b"
