@@ -3,7 +3,7 @@ import { PermissionEditor, IncidentManager } from "./Operations.jsx";
 import React, { useEffect, useState } from "react";
 import { ShieldCheck, Users, LogOut, RefreshCw, LockKeyhole, AlertCircle, UserCog, KeyRound, Copy, Trash2, Save, ExternalLink, X, Mail, Paperclip, Send, Download, BadgeCheck, FileCheck2, Settings, AppWindow, UserRound, ChevronDown, Power } from "lucide-react";
 
-const ACCOUNTS = "https://accounts.theegget.com";
+const ACCOUNTS = "https://accounts.theegget.net";
 const CLIENT_ID = import.meta.env.VITE_TC_OAUTH_CLIENT_ID || "tc_B5LqoZygi4pJcaM_y7YF_roDmGtjYUax";
 const REDIRECT_URI = "https://admin.theegget.com/oauth/callback";
 const SUPPORT_MAILBOX = "support@theegget.com";
