@@ -5,7 +5,7 @@ export async function onRequestGet({ request, env }) {
   if (!token) return Response.json({ error: "not_authenticated" }, { status: 401, headers: { "Cache-Control": "no-store" } });
   let identity;
   try {
-    const response = await fetch("https://accounts.theegget.com/oauth/userinfo", {
+    const response = await fetch("https://accounts.theegget.net/oauth/userinfo", {
       headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
       cf: { cacheTtl: 0 }
     });
