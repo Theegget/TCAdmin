@@ -9,7 +9,7 @@ export async function onRequestPost({ request }) {
   }
 
   try {
-    const response = await fetch("https://accounts.theegget.com/oauth/token", {
+    const response = await fetch("https://accounts.theegget.net/oauth/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
       body: form.toString()
