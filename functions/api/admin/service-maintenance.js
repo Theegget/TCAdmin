@@ -15,7 +15,7 @@ async function authorizeOwner(request, env) {
   if (!token) return { response: Response.json({ error: "not_authenticated" }, { status: 401 }) };
   let identity;
   try {
-    const response = await fetch("https://accounts.theegget.com/oauth/userinfo", {
+    const response = await fetch("https://accounts.theegget.net/oauth/userinfo", {
       headers: { Authorization: "Bearer " + token, Accept: "application/json" },
       cf: { cacheTtl: 0 }
     });
