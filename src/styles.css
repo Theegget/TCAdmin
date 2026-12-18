@@ -168,3 +168,6 @@ input, select, textarea { background: black !important; color: white !important;
 .tcadmin-panel, .tcadmin-sidebar { border: 1px solid #777 !important; }
 .tcadmin-workspace { gap: 16px; }
 .tcadmin-centered .tcadmin-primary { width: auto; min-width: 180px; }
+
+/* Keep account avatars circular. */
+.profile-avatar, .topbar-avatar, .tcadmin-presence-ring, .tcadmin-profile-trigger, .tcadmin-avatar { border-radius: 50% !important; }
