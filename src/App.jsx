@@ -5,7 +5,7 @@ import { ShieldCheck, Users, LogOut, RefreshCw, LockKeyhole, AlertCircle, UserCo
 
 const ACCOUNTS = "https://accounts.theegget.net";
 const CLIENT_ID = import.meta.env.VITE_TC_OAUTH_CLIENT_ID || "tc_B5LqoZygi4pJcaM_y7YF_roDmGtjYUax";
-const REDIRECT_URI = "https://admin.theegget.com/oauth/callback";
+const REDIRECT_URI = "https://admin.theegget.net/oauth/callback";
 const SUPPORT_MAILBOX = "support@theegget.com";
 const ROLES = [
   { value: "user", label: "1 · User" },
@@ -996,12 +996,12 @@ export default function App() {
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
                 <button className="tcadmin-save" disabled={busy || !changed} onClick={() => saveClient(client)}><Save size={13} style={{ verticalAlign: "middle", marginRight: 5 }} />Save changes</button>
                 {!client.is_tcadmin && <button className="tcadmin-refresh" disabled={busy} onClick={() => deleteClient(client)}><Trash2 size={13} /> Delete registration</button>}
-                {client.is_tcadmin && <a href="https://dev.theegget.com" target="_blank" rel="noreferrer" className="tcadmin-refresh" style={{ textDecoration: "none" }}><ExternalLink size={13} /> Open app registration</a>}
+                {client.is_tcadmin && <a href="https://dev.theegget.net" target="_blank" rel="noreferrer" className="tcadmin-refresh" style={{ textDecoration: "none" }}><ExternalLink size={13} /> Open app registration</a>}
               </div>
             </article>;
           })}
         </div> : <p className="tcadmin-muted">No registered OAuth applications were returned.</p>}
-        <p className="tcadmin-muted" style={{ margin: 0 }}>Creating new registrations remains on <a href="https://dev.theegget.com" target="_blank" rel="noreferrer" style={{ color: "#d5d5dc" }}>dev.theegget.com</a>. TCAdmin manages existing registrations here.</p>
+        <p className="tcadmin-muted" style={{ margin: 0 }}>Creating new registrations remains on <a href="https://dev.theegget.net" target="_blank" rel="noreferrer" style={{ color: "#d5d5dc" }}>dev.theegget.net</a>. TCAdmin manages existing registrations here.</p>
       </section>}
 
       {activeSection === "users" && (CAN_MANAGE_SUBACCOUNTS(displayRole) ? <section className="tcadmin-panel"><div className="tcadmin-panel-title"><div><Users size={19} /><div><h2>TC accounts</h2><p>{displayRole === "owner" ? "Only TC account ID 1 can change roles. Support and higher roles can manage sub-accounts." : "Support and higher roles can manage sub-account relationships after ownership verification."}</p></div></div><button className="tcadmin-refresh" onClick={loadAccounts} disabled={busy}><RefreshCw size={15} /> Refresh</button></div>
